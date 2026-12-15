@@ -488,7 +488,7 @@ function buildCustomerHtml(job: OpenJob, lineParts: Part[], woJobs: WorkOrderJob
         <div class="box-primary">${esc(boatLine)}</div>
         ${job.boatColor ? `<div class="box-row">Color: ${esc(job.boatColor)}</div>` : ""}
         ${job.boatEngineMake ? `<div class="box-row">Engine: ${esc(job.boatEngineMake)}${job.boatEngineModel ? " " + esc(job.boatEngineModel) : ""}</div>` : ""}
-        ${job.boatEngineSerial ? `<div class="box-row">Engine serial: <span style="font-family:monospace">${esc(job.boatEngineSerial)}</span></div>` : ""}
+        ${job.boatEngineSerial ? `<div class="box-row">Engine serial: <span style="font-family:monospace">${esc(job.boatEngineSerial).replace(/\n/g, "<br>")}</span></div>` : ""}
         ${job.boatEngineHours != null ? `<div class="box-row">Engine hours: ${job.boatEngineHours}</div>` : ""}
         ${job.boatHullId ? `<div class="box-row">HIN: <span style="font-family:monospace">${esc(job.boatHullId)}</span></div>` : ""}
         ${job.boatRegistration ? `<div class="box-row">Reg: ${esc(job.boatRegistration)}</div>` : ""}

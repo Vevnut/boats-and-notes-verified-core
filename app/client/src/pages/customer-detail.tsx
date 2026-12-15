@@ -10,6 +10,7 @@ import {
 import { queryClient, apiRequest } from "@/lib/queryClient";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { useToast } from "@/hooks/use-toast";
@@ -540,7 +541,7 @@ function BoatForm({
           <FormField control={form.control} name="engineSerial"
             render={({ field }) => (
               <FormItem><FormLabel>Engine Serial #</FormLabel>
-                <FormControl><Input placeholder="Engine serial number" {...field} value={field.value ?? ""} data-testid="input-engine-serial" /></FormControl>
+                <FormControl><Textarea rows={2} placeholder={"One line per motor, e.g.\nPort: …   Stbd: …"} {...field} value={field.value ?? ""} data-testid="input-engine-serial" /></FormControl>
               </FormItem>
             )} />
           <FormField control={form.control} name="transomSerial"

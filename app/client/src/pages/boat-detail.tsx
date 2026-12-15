@@ -14,6 +14,7 @@ import { usePageTitle } from "@/hooks/use-page-title";
 import { useForm } from "react-hook-form";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import { PhotosSection } from "@/components/photos-section";
@@ -392,7 +393,7 @@ function ServiceForm({ boatId, defaultValues, onSubmit, isPending }: {
 
 function InfoRow({ label, value }: { label: string; value: string | number | null | undefined }) {
   if (!value && value !== 0) return null;
-  return <div><dt className="text-xs text-muted-foreground">{label}</dt><dd className="text-sm font-medium mt-0.5">{value}</dd></div>;
+  return <div><dt className="text-xs text-muted-foreground">{label}</dt><dd className="text-sm font-medium mt-0.5 whitespace-pre-line">{value}</dd></div>;
 }
 
 export default function BoatDetailPage() {
@@ -928,7 +929,7 @@ function BoatEditForm({ boat, onSave }: { boat: Boat; onSave: (data: Partial<Boa
         <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground pt-1">Serial Numbers</p>
         <div className="grid grid-cols-1 gap-3">
           <FormField control={form.control} name="engineSerial" render={({ field }) => (
-            <FormItem><FormLabel>Engine Serial #</FormLabel><FormControl><Input {...field} /></FormControl></FormItem>
+            <FormItem><FormLabel>Engine Serial #</FormLabel><FormControl><Textarea rows={2} placeholder={"One line per motor, e.g.\nPort: …   Stbd: …"} {...field} /></FormControl></FormItem>
           )} />
           <FormField control={form.control} name="transomSerial" render={({ field }) => (
             <FormItem><FormLabel>Transom Serial #</FormLabel><FormControl><Input {...field} /></FormControl></FormItem>
