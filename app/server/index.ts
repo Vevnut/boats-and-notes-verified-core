@@ -6,7 +6,7 @@ import { serveStatic } from "./static.js";
 import { installReliability } from "./reliability.js";
 import { authenticate } from "./auth.js";
 import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./config.js";
-import { current, database, sql, tables } from "./postgres.js";
+import { current, database, getPool, sql, tables } from "./postgres.js";
 
 declare module "http" { interface IncomingMessage { rawBody: unknown; } }
 export function log(message: string, source = "express") { console.log(`[${source}] ${message}`); }
@@ -24,6 +24,13 @@ export async function createApp(authenticateRequest = authenticate) {
     supabaseUrl: SUPABASE_URL, publishableKey: SUPABASE_PUBLISHABLE_KEY,
   }));
   app.get("/api/health", (_req, res) => res.json({ service: "boats-and-notes", storage: "postgres", configured: Boolean(process.env.DATABASE_URL) }));
+  // Weekly Vercel cron: a tiny query so the free Supabase project is not paused for inactivity.
+  app.get("/api/keepalive", async (req, res) => {
+    const secret = process.env.CRON_SECRET;
+    if (!secret || req.get("Authorization") !== `Bearer ${secret}`) return res.status(401).json({ error: "Unauthorized" });
+    try { await getPool().query("SELECT 1"); res.json({ ok: true }); }
+    catch { res.status(503).json({ ok: false }); }
+  });
   app.use("/api", authenticateRequest);
   app.use("/api", (req, res, next) => {
     if (req.path.startsWith("/test/")) return res.status(404).json({ error: "Sample/reset tools are not available in production." });

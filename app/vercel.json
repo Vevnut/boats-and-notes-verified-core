@@ -9,6 +9,9 @@
       "includeFiles": "node_modules/@sparticuz/chromium/bin/**"
     }
   },
+  "crons": [
+    { "path": "/api/keepalive", "schedule": "0 15 * * 1" }
+  ],
   "rewrites": [
     { "source": "/api/:path*", "destination": "/api/index" }
   ],
