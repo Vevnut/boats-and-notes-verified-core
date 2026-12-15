@@ -104,7 +104,7 @@ async function logActivity(action: string, entityType: string, entityId: number 
 type OpenJobRow = ReturnType<typeof toSvc> & {
   boatMake: string; boatModel: string; boatYear: number | null; boatColor: string | null;
   boatEngineType: string | null; boatEngineMake: string | null; boatEngineModel: string | null;
-  boatEngineHours: number | null; boatHullId: string | null; boatRegistration: string | null;
+  boatEngineHours: number | null; boatHullId: string | null; boatRegistration: string | null; boatEngineSerial: string | null;
   boatStorageLocation: string | null; customerName: string; customerPhone: string | null;
   customerEmail: string | null; customerAddress: string | null; customerNotes: string | null; boatId: number;
 };
@@ -122,6 +122,7 @@ function joinJobRow(svc: any, boat: any, customer: any): OpenJobRow {
     boatEngineModel: boat?.engine_model ?? null,
     boatEngineHours: boat?.engine_hours ?? null,
     boatHullId: boat?.hull_id ?? null,
+    boatEngineSerial: boat?.engine_serial ?? null,
     boatRegistration: boat?.registration_number ?? null,
     boatStorageLocation: boat?.storage_location ?? null,
     customerName: customer?.name ?? "Unknown",
